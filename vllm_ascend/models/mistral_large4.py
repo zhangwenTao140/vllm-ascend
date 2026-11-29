@@ -288,7 +288,7 @@ class AscendMistralMLAAttention(MistralMLAAttention):
                 config.hidden_size,
                 self.kv_lora_rank + (self.qk_rope_head_dim if spec.use_rope else 0),
                 bias=False,
-                quant_config=None,
+                quant_config=quant_config if getattr(quant_config, "quant_description", None) else None,
                 prefix=f"{prefix}.kv_a_proj_with_mqa",
             )
             self.kv_a_layernorm = RMSNorm(self.kv_lora_rank, eps=config.rms_norm_eps)
